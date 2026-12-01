@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+set(BME280_ADDR "0x76" CACHE STRING "Configured 7-bit address")
+if(NOT BME280_ADDR MATCHES "^0x7[67]$")
+    message(FATAL_ERROR "Choose 0x76 or 0x77")
+endif()
+set(COMPONENTS main)
+include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+project(labtrace_bme280)

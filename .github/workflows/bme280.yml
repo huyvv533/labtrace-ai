@@ -1,0 +1,35 @@
+name: BME280 firmware
+on:
+  workflow_dispatch:
+  push:
+    paths: ['hardware/bme280/**', '.github/workflows/bme280.yml']
+  pull_request:
+    paths: ['hardware/bme280/**', '.github/workflows/bme280.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        address: ['0x76', '0x77']
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build classic ESP32 image
+        working-directory: hardware/bme280
+        run: |
+          docker run --rm -e GITHUB_SHA -v "$PWD:/project" -w /project espressif/idf:v5.4.3 bash -ec '
+            idf.py -D IDF_TARGET=esp32 -D BME280_ADDR=${{ matrix.address }} build
+            mkdir -p package
+            cd build
+            python -m esptool --chip esp32 merge_bin -o ../package/firmware.bin @flash_args
+            sha256sum labtrace_bme280.elf | cut -d" " -f1 > ../package/elf.sha256
+            cd ../package
+            sha256sum firmware.bin > firmware.sha256
+            echo "$GITHUB_SHA" > revision.txt
+          '
+      - uses: actions/upload-artifact@v4
+        with:
+          name: esp32-bme280-${{ matrix.address }}
+          path: hardware/bme280/package/
+          if-no-files-found: error
