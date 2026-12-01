@@ -1,0 +1,7 @@
+{
+  "compilerOptions": {
+    "strict": true, "target": "ES2020", "module": "none", "outFile": ".build/viewer.js",
+    "lib": ["ES2020", "DOM"], "noEmitOnError": true
+  },
+  "files": ["viewer/replay.ts", "viewer/app.ts"]
+}

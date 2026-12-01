@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12212b"><title>LabTrace AI · ESP32 case replay</title>
+  <style>*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#162934;--muted:#4c666d;--line:#cbd8d6;--paper:#f4f7f4;--green:#007a66;--screen:#102a31;--mono:"Cascadia Code","SFMono-Regular",Consolas,monospace;font:16px/1.48 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+body,h1,h2,p{margin:0}button,select{font:inherit;color:inherit;cursor:pointer}button:disabled{cursor:default}
+:focus-visible{outline:3px solid #148bbb;outline-offset:3px}.wrap{width:min(1180px,92%);margin:auto}header{border-bottom:1px solid var(--line);background:white}.top,.head-actions,.brand,.panel-head,.instrument-head,.instrument-head>div,.instrument-foot,footer,.finding,.intro{display:flex;align-items:center}.top,.panel-head,.instrument-head,.instrument-foot,.finding,.intro{justify-content:space-between}.top{min-height:68px}.brand{font-size:1.34rem;letter-spacing:-.045em;font-weight:750;gap:.25rem}.brand b{color:var(--green);font-weight:600}.mark{width:34px;height:33px;display:grid;place-content:center;background:var(--ink);color:#82e9c9;border-radius:7px;margin-right:7px;font:bold 32px/1 var(--mono)}.head-actions{gap:18px;color:var(--muted);font-size:.88rem}#language,select{border:1px solid #afc2bf;background:white;border-radius:7px;padding:7px 12px}
+.intro{padding:32px 0 24px;gap:24px}.meta,.eyebrow,.tag,.instrument-foot,.panel-head code,.intro label>span{font-family:var(--mono);font-size:.79rem;letter-spacing:.05em}.meta,.eyebrow{font-weight:650;color:var(--green)}.meta span{padding:0 6px;color:#859b97}h1{font-size:clamp(2rem,4.4vw,3.56rem);line-height:1.05;letter-spacing:-.055em;margin:8px 0}.intro p,.finding p{color:var(--muted)}.intro label{display:grid;gap:6px;min-width:175px}.intro label>span{color:var(--muted)}
+.instrument{color:#d7ede8;background:var(--screen);border:1px solid #24454c;border-radius:14px;overflow:hidden}.instrument-head,.instrument-foot{padding:11px 20px}.instrument-head{border-bottom:1px solid #365159}.instrument-head>div{gap:10px}.instrument h2,.panel-head h2{font-size:1rem;font-weight:650}.light{width:9px;height:9px;border-radius:3px;background:#83e9c5}.tag{border:1px solid #63847f;color:#bfe8d8;padding:3px 9px;border-radius:12px;letter-spacing:0}.instrument-foot{color:#b5cbc6;border-top:1px solid #365159;font-size:.76rem}
+#trace{padding:17px 20px;display:grid;gap:9px;background-color:#102a31;background-image:linear-gradient(#b1e3ca0b 1px,transparent 1px),linear-gradient(90deg,#b1e3ca0b 1px,transparent 1px);background-size:16px 16px}.track{display:grid;grid-template-columns:5em 1fr minmax(6.4em,auto);align-items:center;gap:12px;font:600 .92rem/1.5 var(--mono)}.bus{height:25px;border-inline:3px solid currentColor;background:linear-gradient(0deg,transparent 48%,currentColor 48%,currentColor 54%,transparent 54%);display:flex;align-items:center;padding:0 10px;color:#8ae6c0}.bus button{color:inherit;background:#153830;border:1px solid currentColor;border-radius:4px;padding:0 8px;white-space:nowrap;font:normal .8rem/1.5 var(--mono)}.track[data-result="ESP_ERR_NOT_FOUND"] .bus{color:#ffc697}.track[data-result="ESP_ERR_TIMEOUT"] .bus{color:#eed77b}
+#steps{display:flex;gap:5px;background:#e6ede9;border-radius:9px;padding:5px;margin:18px 0}.evidence{display:grid;grid-template-columns:1fr 1fr;gap:15px}#steps button{flex:1;padding:10px 6px;background:none;border:1px solid transparent;border-radius:6px;color:var(--muted);font-weight:600}#steps button[aria-current="step"]{background:white;color:var(--ink);border-color:#b6c8bf;box-shadow:0 1px 2px #19383112}#steps button:disabled{color:#647470;opacity:.75}#steps small{margin-right:7px;font:normal .8rem var(--mono);color:inherit}.evidence article,.finding{border:1px solid var(--line);border-radius:10px;background:white;min-width:0}.panel-head{padding:11px 14px;border-bottom:1px solid var(--line)}.panel-head code{color:var(--muted);letter-spacing:0}.lines{overflow-x:auto;padding:10px 0 12px;min-height:155px}.row{display:flex;min-width:max-content;white-space:pre;font:.84rem/1.68 var(--mono);padding:0 12px 0 8px;border-left:3px solid transparent}.row em{font-style:normal;color:#607570;display:inline-block;width:2.2em;text-align:right;padding-right:10px;user-select:none}.row.hit{background:#e3f3eb;border-color:#329c77}.row.bad{background:#fff1e4;border-color:#cc763b}.row.del{color:#843a23;background:#fff1e4}.row.add{color:#186442;background:#e3f3eb}
+.finding{gap:16px;padding:18px 20px;margin-top:15px;border-left:4px solid var(--green)}.finding h2{margin:4px 0;font-size:1.19rem}.finding p{max-width:76ch;font-size:.96rem}.action{background:#175b50;color:white;border:0;border-radius:7px;padding:11px 16px;font-weight:650;flex-shrink:0}.action:hover{background:#10473f}footer{padding:21px 0;gap:18px;font-size:.84rem;color:var(--muted)}footer span{margin-right:auto}a{color:inherit}.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.skip:focus{position:absolute;z-index:2;padding:8px;background:white}
+@media(max-width:760px){.intro{align-items:flex-start;flex-direction:column;gap:12px;padding:22px 0 16px}.intro label{display:flex;align-items:center;gap:8px}.evidence{grid-template-columns:1fr}.lines{min-height:0}.finding{align-items:flex-start;flex-direction:column}#steps small{display:block;margin:0}.instrument-head,.instrument-foot,#trace{padding-inline:12px}.track{gap:5px;grid-template-columns:3.1em 1fr auto}.head-actions span{display:none}.instrument-foot{gap:10px}.wrap{width:94%}footer{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to evidence" data-vi="Đến phần bằng chứng">Skip to evidence</a>
+<header><div class="top wrap"><div class="brand"><span class="mark" aria-hidden="true">∿</span>LabTrace <b>AI</b></div>
+<div class="head-actions"><span data-en="Case replay" data-vi="Phát lại ca lỗi">Case replay</span><button id="language" type="button">Tiếng Việt</button></div></div></header>
+<main id="main" class="wrap">
+<section class="intro"><div><div class="meta">ESP32 DEVKIT <span>/</span> BME280</div>
+<h1 data-en="Sensor not found" data-vi="Không tìm thấy cảm biến">Sensor not found</h1>
+<p data-en="Follow the firmware and serial evidence through an I²C diagnosis." data-vi="Đối chiếu firmware với log nối tiếp để tìm nguyên nhân lỗi I²C.">Follow the firmware and serial evidence through an I²C diagnosis.</p></div>
+<label><span data-en="Input trace" data-vi="Log đầu vào">Input trace</span><select id="variant" aria-label="Input trace"><option value="mismatch" data-en="Two-address probe" data-vi="Dò hai địa chỉ">Two-address probe</option><option value="partial" data-en="Incomplete probe" data-vi="Thiếu kết quả dò">Incomplete probe</option><option value="timeout" data-en="Bus timeout" data-vi="Bus hết thời gian chờ">Bus timeout</option></select></label></section>
+<section class="instrument" aria-labelledby="trace-title">
+<div class="instrument-head"><div><span class="light"></span><h2 id="trace-title" data-en="I²C probe trace" data-vi="Kết quả dò I²C">I²C probe trace</h2></div><span class="tag" data-en="Synthetic fixture" data-vi="Dữ liệu mô phỏng">Synthetic fixture</span></div>
+<div id="trace"></div>
+<div class="instrument-foot"><span data-en="Address probes in log order" data-vi="Các lần dò theo thứ tự log">Address probes in log order</span><span>ESP-IDF · 7-bit I²C</span></div>
+</section>
+<nav id="steps" aria-label="Replay steps"><button type="button" data-step="0"><small>01</small><span data-en="Inspect failure" data-vi="Xem lỗi">Inspect failure</span></button><button type="button" data-step="1"><small>02</small><span data-en="Check chip ID" data-vi="Kiểm tra chip ID">Check chip ID</span></button><button type="button" data-step="2"><small>03</small><span data-en="Review fix" data-vi="Xem bản sửa">Review fix</span></button></nav>
+<section class="evidence" aria-label="Evidence">
+<article><div class="panel-head"><h2 data-en="Firmware" data-vi="Firmware">Firmware</h2><code>sensor.c</code></div><div id="source" class="lines" tabindex="0"></div></article>
+<article><div class="panel-head"><h2 data-en="Serial evidence" data-vi="Bằng chứng từ log">Serial evidence</h2><code id="log-name">boot.log</code></div><div id="logs" class="lines" tabindex="0"></div></article>
+</section>
+<section class="finding"><div><span class="eyebrow" id="finding-label"></span><h2 id="finding-title"></h2><p id="finding-body"></p></div><button id="advance" class="action"></button></section>
+<div class="sr" id="status" role="status"></div>
+<footer><span>LabTrace AI</span><a href="https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf" data-en="BME280 datasheet" data-vi="Datasheet BME280">BME280 datasheet</a><a href="https://docs.espressif.com/projects/esp-idf/en/v5.4/esp32/api-reference/peripherals/i2c.html">ESP-IDF I²C</a></footer>
+</main><noscript>Enable JavaScript to replay this case.</noscript><script>const caseData = [{"schemaVersion":1,"provenance":"synthetic","board":"ESP32 DevKit","source":["#define BME280_ADDR  0x76","","esp_err_t probe_sensor(i2c_master_bus_handle_t bus)","{","    return i2c_master_probe(bus, BME280_ADDR, 50);","}"],"runs":{"mismatch":["I (102) lab: starting I2C address probe","W (110) lab: probe 0x76 -> ESP_ERR_NOT_FOUND","I (118) lab: probe 0x77 -> ESP_OK"],"partial":["I (102) lab: starting I2C address probe","W (110) lab: probe 0x76 -> ESP_ERR_NOT_FOUND"],"timeout":["I (102) lab: starting I2C address probe","E (160) lab: probe 0x76 -> ESP_ERR_TIMEOUT"]}},{"schemaVersion":1,"provenance":"synthetic","verification":["I (208) lab: read 0x77 reg 0xD0 -> 0x60"],"fixedSource":["#define BME280_ADDR  0x77","","esp_err_t probe_sensor(i2c_master_bus_handle_t bus)","{","    return i2c_master_probe(bus, BME280_ADDR, 50);","}"],"after":["I (102) lab: probe 0x77 -> ESP_OK","I (109) lab: read 0x77 reg 0xD0 -> 0x60","I (190) lab: sample 1: 24.18 C, 47.2 %RH","I (290) lab: sample 2: 24.20 C, 47.3 %RH"]}];</script><script>"use strict";
+// Stage one only accepts incident evidence. The answer and later reads are separate inputs.
+function diagnose(source, log) {
+    const sourceLine = source.findIndex(line => /^\s*#define\s+BME280_ADDR\s+(0x[\da-f]+)\s*$/i.test(line));
+    const configured = sourceLine < 0 ? null : Number(source[sourceLine].trim().split(/\s+/)[2]);
+    const probes = [];
+    log.forEach((text, line) => {
+        const m = text.match(/\bprobe (0x[\da-f]+) -> (ESP_OK|ESP_ERR_NOT_FOUND|ESP_ERR_TIMEOUT)\s*$/i);
+        if (m)
+            probes.push({ line, address: Number(m[1]), result: m[2].toUpperCase() });
+    });
+    const targeted = probes.filter(p => p.address === configured);
+    let state = "incomplete";
+    if (targeted.some(p => p.result === "ESP_ERR_TIMEOUT"))
+        state = "timeout";
+    else if (targeted.some(p => p.result === "ESP_OK"))
+        state = "responding";
+    else if (targeted.some(p => p.result === "ESP_ERR_NOT_FOUND")
+        && probes.some(p => p.result === "ESP_OK" && p.address === (configured === 0x76 ? 0x77 : 0x76))
+        && (configured === 0x76 || configured === 0x77))
+        state = "candidate";
+    return { state, probes, configured, sourceLine };
+}
+function startReplay() {
+    const [incident, resolution] = caseData;
+    const byId = (id) => document.getElementById(id);
+    const variantSelect = byId("variant");
+    const stepButtons = Array.from(document.querySelectorAll("[data-step]"));
+    let vi = navigator.language.toLowerCase().startsWith("vi");
+    let step = 0;
+    let unlocked = 0;
+    const t = (en, vn) => vi ? vn : en;
+    function row(text, number, style = "") {
+        const line = document.createElement("div");
+        line.className = "row " + style;
+        const label = document.createElement("em");
+        label.textContent = number;
+        line.append(label, document.createTextNode(text));
+        return line;
+    }
+    function render(announce = true) {
+        const variant = variantSelect.value;
+        const initial = diagnose(incident.source, incident.runs[variant]);
+        const candidate = initial.state === "candidate";
+        const fixed = step === 2;
+        const logs = step === 0 ? incident.runs[variant] : fixed ? resolution.after : resolution.verification;
+        document.documentElement.lang = vi ? "vi" : "en";
+        document.querySelectorAll("[data-en]").forEach(el => {
+            el.textContent = vi ? el.dataset.vi : el.dataset.en;
+        });
+        byId("language").textContent = vi ? "English" : "Tiếng Việt";
+        variantSelect.setAttribute("aria-label", t("Input trace", "Log đầu vào"));
+        byId("steps").setAttribute("aria-label", t("Replay steps", "Các bước phát lại"));
+        document.querySelector(".evidence").setAttribute("aria-label", t("Evidence", "Bằng chứng"));
+        stepButtons.forEach((button, i) => {
+            button.disabled = i > unlocked;
+            if (i === step)
+                button.setAttribute("aria-current", "step");
+            else
+                button.removeAttribute("aria-current");
+        });
+        const sourceLines = (fixed ? resolution.fixedSource : incident.source).flatMap((line, i) => {
+            if (fixed && line !== incident.source[i])
+                return [row("− " + incident.source[i], String(i + 1), "del"), row("+ " + line, String(i + 1), "add")];
+            return [row(line, String(i + 1), i === initial.sourceLine ? "hit" : "")];
+        });
+        byId("source").replaceChildren(...sourceLines);
+        byId("logs").replaceChildren(...logs.map((line, i) => row(line, String(i + 1), /ERR_/.test(line) ? "bad" : /ESP_OK|0x60|sample/.test(line) ? "hit" : "")));
+        byId("log-name").textContent = ["boot.log", "identify.log", "fixed.log"][step];
+        const shownProbes = fixed ? diagnose(resolution.fixedSource, logs).probes : initial.probes;
+        byId("trace").replaceChildren(...shownProbes.map(p => {
+            const el = document.createElement("div");
+            el.className = "track";
+            el.dataset.result = p.result;
+            const addr = document.createElement("span");
+            addr.textContent = "0x" + p.address.toString(16).toUpperCase();
+            const bus = document.createElement("div");
+            bus.className = "bus";
+            const origin = document.createElement("button");
+            origin.type = "button";
+            origin.textContent = (fixed ? "fixed.log" : "boot.log") + " · L" + (p.line + 1);
+            origin.setAttribute("aria-label", t("Show source line in ", "Xem dòng nguồn trong ") + origin.textContent);
+            origin.addEventListener("click", () => {
+                if (step === 1) {
+                    step = 0;
+                    render();
+                }
+                const line = byId("logs").children[p.line];
+                line.tabIndex = -1;
+                line.focus();
+            });
+            bus.append(origin);
+            const result = document.createElement("span");
+            result.textContent = p.result === "ESP_OK" ? "ACK" : p.result === "ESP_ERR_TIMEOUT" ? "TIMEOUT" : "NACK";
+            el.append(addr, bus, result);
+            return el;
+        }));
+        let title, description;
+        if (fixed) {
+            title = t("Updated address returns sensor samples", "Địa chỉ mới trả về dữ liệu cảm biến");
+            description = t("In this simulated rerun, only the configured address changes. The device now acknowledges the probe, returns chip ID 0x60 and produces two readings.", "Trong lần chạy mô phỏng này, chỉ địa chỉ cấu hình thay đổi. Thiết bị phản hồi, trả về chip ID 0x60 và hai mẫu đo.");
+        }
+        else if (step === 1) {
+            title = t("Chip ID matches the BME280", "Chip ID khớp với BME280");
+            description = t("The simulated read of register 0xD0 at 0x77 returned 0x60, consistent with the Bosch datasheet. Change the configured address and inspect the rerun.", "Lần đọc mô phỏng thanh ghi 0xD0 tại 0x77 trả về 0x60, phù hợp với datasheet Bosch. Bước tiếp theo là đổi địa chỉ và xem log chạy lại.");
+        }
+        else if (candidate) {
+            title = t("A device responds at a different address", "Có thiết bị phản hồi ở địa chỉ khác");
+            description = t("Line 1 configures 0x76. The probe finds no device there, but 0x77 acknowledges. Read chip ID register 0xD0 at 0x77 to check what responded.", "Dòng 1 cấu hình 0x76. Lần dò không thấy thiết bị ở đó nhưng 0x77 có phản hồi. Hãy xem giá trị thanh ghi nhận dạng 0xD0 tại 0x77.");
+        }
+        else if (initial.state === "timeout") {
+            title = t("The probe timed out", "Lần dò đã hết thời gian chờ");
+            description = t("A timeout leaves device presence unresolved. Check SDA/SCL levels and pull-ups, then repeat the probe before changing the address.", "Timeout chưa cho biết thiết bị có ở địa chỉ này hay không. Kiểm tra mức tín hiệu và điện trở kéo lên SDA/SCL, sau đó dò lại.");
+        }
+        else {
+            title = t("More probe evidence is needed", "Cần thêm kết quả dò");
+            description = t("0x76 returned no ACK. The trace contains no probe at 0x77. Probe that address and record the result before identifying the sensor.", "0x76 không trả ACK. Log thiếu kết quả dò 0x77. Hãy dò địa chỉ đó và ghi lại kết quả trước khi nhận dạng cảm biến.");
+        }
+        byId("finding-label").textContent = [t("HYPOTHESIS", "GIẢ THUYẾT"), t("IDENTIFICATION", "NHẬN DẠNG"), t("SIMULATED RERUN", "CHẠY LẠI MÔ PHỎNG")][step];
+        byId("finding-title").textContent = title;
+        byId("finding-body").textContent = description;
+        byId("advance").textContent = !candidate ? t("Open complete trace", "Mở log đầy đủ")
+            : [t("Check chip ID", "Kiểm tra chip ID"), t("Review fix", "Xem bản sửa"), t("Restart replay", "Xem lại từ đầu")][step];
+        if (announce)
+            byId("status").textContent = title;
+    }
+    function reset() { step = 0; unlocked = 0; render(); }
+    stepButtons.forEach((button, i) => button.addEventListener("click", () => { step = i; render(); }));
+    byId("advance").addEventListener("click", () => {
+        if (variantSelect.value !== "mismatch") {
+            variantSelect.value = "mismatch";
+            reset();
+            return;
+        }
+        if (step === 2) {
+            reset();
+            return;
+        }
+        step++;
+        unlocked = Math.max(unlocked, step);
+        render();
+    });
+    byId("language").addEventListener("click", () => { vi = !vi; render(); });
+    variantSelect.addEventListener("change", reset);
+    render(false);
+}
+if (typeof document !== "undefined")
+    startReplay();
+</script></body></html>

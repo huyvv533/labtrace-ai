@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "provenance": "synthetic",
+  "board": "ESP32 DevKit",
+  "source": [
+    "#define BME280_ADDR  0x76",
+    "",
+    "esp_err_t probe_sensor(i2c_master_bus_handle_t bus)",
+    "{",
+    "    return i2c_master_probe(bus, BME280_ADDR, 50);",
+    "}"
+  ],
+  "runs": {
+    "mismatch": [
+      "I (102) lab: starting I2C address probe",
+      "W (110) lab: probe 0x76 -> ESP_ERR_NOT_FOUND",
+      "I (118) lab: probe 0x77 -> ESP_OK"
+    ],
+    "partial": [
+      "I (102) lab: starting I2C address probe",
+      "W (110) lab: probe 0x76 -> ESP_ERR_NOT_FOUND"
+    ],
+    "timeout": [
+      "I (102) lab: starting I2C address probe",
+      "E (160) lab: probe 0x76 -> ESP_ERR_TIMEOUT"
+    ]
+  }
+}

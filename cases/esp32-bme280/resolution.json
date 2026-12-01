@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "provenance": "synthetic",
+  "verification": [
+    "I (208) lab: read 0x77 reg 0xD0 -> 0x60"
+  ],
+  "fixedSource": [
+    "#define BME280_ADDR  0x77",
+    "",
+    "esp_err_t probe_sensor(i2c_master_bus_handle_t bus)",
+    "{",
+    "    return i2c_master_probe(bus, BME280_ADDR, 50);",
+    "}"
+  ],
+  "after": [
+    "I (102) lab: probe 0x77 -> ESP_OK",
+    "I (109) lab: read 0x77 reg 0xD0 -> 0x60",
+    "I (190) lab: sample 1: 24.18 C, 47.2 %RH",
+    "I (290) lab: sample 2: 24.20 C, 47.3 %RH"
+  ]
+}

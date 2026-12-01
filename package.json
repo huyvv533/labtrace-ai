@@ -1,0 +1,12 @@
+{
+  "name": "labtrace-ai",
+  "version": "0.1.0-demo.1",
+  "private": true,
+  "description": "Replay an ESP32 sensor diagnosis from source and serial evidence.",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc --project tsconfig.json && node tools/bundle.cjs",
+    "test": "npm run build && node --test tests/replay.test.cjs"
+  },
+  "devDependencies": { "typescript": "5.9.3" }
+}
