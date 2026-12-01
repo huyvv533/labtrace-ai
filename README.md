@@ -14,6 +14,8 @@ The case is a hand-authored **synthetic fixture**. The address diagnosis runs de
 
 ## Run locally
 
+For bench captures, follow the [ESP32 + BME280 hardware runbook (Vietnamese)](hardware/bme280/README.md). Paired firmware builds and a UART recorder are available for the classic ESP32, with separate logs for the wrong-address and corrected runs.
+
 Open **docs/index.html** in a browser, including offline. It is a self-contained build. To edit or run tests, install Node.js 22+ and use:
 
 ```sh

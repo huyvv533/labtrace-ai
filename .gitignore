@@ -1,3 +1,6 @@
 node_modules/
 .build/
 __pycache__/
+hardware/bme280/build*/
+hardware/bme280/sdkconfig*
+hardware/bme280/package/
