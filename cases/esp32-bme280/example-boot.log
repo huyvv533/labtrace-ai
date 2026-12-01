@@ -1,0 +1,5 @@
+Synthetic example for the LabTrace CLI. No measurements from a physical board.
+LABTRACE BEGIN address=0x76 target=esp32 sda=21 scl=22 sdk=v5.4.3
+probe 0x76 -> ESP_ERR_NOT_FOUND
+probe 0x77 -> ESP_OK
+LABTRACE END result=ESP_ERR_NOT_FOUND

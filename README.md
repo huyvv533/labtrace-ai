@@ -10,7 +10,36 @@ Explore an ESP32 firmware failure one piece of evidence at a time. Compare sourc
 2. Choose **Check chip ID** to reveal the separate register read. Choose **Review fix** for the changed configuration and two sensor samples.
 3. Select **Incomplete probe** or **Bus timeout**. Each illustrates a different reason to collect more evidence. Changing the input resets the replay.
 
-The case is a hand-authored **synthetic fixture**. The address diagnosis runs deterministic rules on the source and log. The identity check and rerun replay prepared evidence. This milestone needs no model, API key, board, or account. The source shown is a focused C excerpt. Physical capture and model-based analysis of user files are planned milestones.
+The case is a hand-authored **synthetic fixture**. The address diagnosis runs deterministic rules on the source and log. The identity check and rerun replay prepared evidence. The demo needs no model, API key, board, or account.
+
+## Analyze your own firmware and log
+
+From the repository root, use Python 3.10 or later. This example analyzes the bench firmware against a synthetic UART log and opens a standalone English report:
+
+```sh
+python -m labtrace analyze --firmware hardware/bme280/main/sensor.c --log cases/esp32-bme280/example-boot.log --open
+```
+
+Replace the paths with your own UTF-8 C/C++ source, headers or configuration files and a UART text log from one boot. Supply multiple files after `--firmware`. To use the command from any directory, install the checkout with `python -m pip install .`, then run:
+
+```sh
+labtrace analyze --firmware main.c sensor.h --log boot.log --output incident.html --open
+```
+
+Each citation opens the original numbered line in an embedded snapshot. The report includes the full selected files and their SHA-256 hashes. Review it before sharing. Omit `--open` for headless use. Omitting `--output` creates a new, uniquely named HTML file in the current directory.
+
+The offline check recognizes literal `BME280_ADDR` definitions, LabTrace boot headers, ESP-IDF-style `probe 0x76 -> ESP_ERR_NOT_FOUND` lines, chip-ID reads and common ESP32 panic signatures. Macro expansion, compiled binaries and arbitrary SDK log formats need additional evidence. A missing probe, timeout, conflicting configuration or multiple boots produces a next measurement to try.
+
+### Optional model analysis
+
+For a different firmware problem, run a local [Ollama](https://docs.ollama.com/api/chat) service with an installed model. Preview the selected filenames, line IDs and exact text first. Replace `MODEL_NAME` with your installed model name:
+
+```sh
+labtrace analyze --firmware main.c sensor.h --log boot.log --preview
+labtrace analyze --firmware main.c sensor.h --log boot.log --model MODEL_NAME --open
+```
+
+Only `--model` sends the numbered snapshots to the Ollama service at `127.0.0.1:11434`. Model input is limited to 32,000 serialized characters. Each model citation must reference a real line and quote text from it. The report labels the interpretation as a hypothesis. If the service fails or its citations do not match, the CLI saves the offline report, explains the failure and exits with code 1. Input or output errors exit with code 2.
 
 ## Run locally
 

@@ -1,0 +1,1 @@
+"""LabTrace firmware diagnostics."""

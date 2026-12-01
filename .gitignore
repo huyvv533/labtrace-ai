@@ -1,5 +1,8 @@
 node_modules/
 .build/
+/build/
+/*.egg-info/
+/labtrace-*.html
 __pycache__/
 hardware/bme280/build*/
 hardware/bme280/sdkconfig*
