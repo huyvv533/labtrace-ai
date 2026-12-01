@@ -6,25 +6,25 @@
   <style>/* STYLES */</style>
 </head>
 <body>
-<a class="skip" href="#main" data-en="Skip to evidence" data-vi="Đến phần bằng chứng">Skip to evidence</a>
+<a class="skip" href="#main">Skip to evidence</a>
 <header><div class="top wrap"><div class="brand"><span class="mark" aria-hidden="true">∿</span>LabTrace <b>AI</b></div>
-<div class="head-actions"><span data-en="Case replay" data-vi="Phát lại ca lỗi">Case replay</span><button id="language" type="button">Tiếng Việt</button></div></div></header>
+<span class="case-label">Case replay</span></div></header>
 <main id="main" class="wrap">
 <section class="intro"><div><div class="meta">ESP32 DEVKIT <span>/</span> BME280</div>
-<h1 data-en="Sensor not found" data-vi="Không tìm thấy cảm biến">Sensor not found</h1>
-<p data-en="Follow the firmware and serial evidence through an I²C diagnosis." data-vi="Đối chiếu firmware với log nối tiếp để tìm nguyên nhân lỗi I²C.">Follow the firmware and serial evidence through an I²C diagnosis.</p></div>
-<label><span data-en="Input trace" data-vi="Log đầu vào">Input trace</span><select id="variant" aria-label="Input trace"><option value="mismatch" data-en="Two-address probe" data-vi="Dò hai địa chỉ">Two-address probe</option><option value="partial" data-en="Incomplete probe" data-vi="Thiếu kết quả dò">Incomplete probe</option><option value="timeout" data-en="Bus timeout" data-vi="Bus hết thời gian chờ">Bus timeout</option></select></label></section>
+<h1>Sensor not found</h1>
+<p>Follow the firmware and serial evidence through an I²C diagnosis.</p></div>
+<label><span>Input trace</span><select id="variant" aria-label="Input trace"><option value="mismatch">Two-address probe</option><option value="partial">Incomplete probe</option><option value="timeout">Bus timeout</option></select></label></section>
 <section class="instrument" aria-labelledby="trace-title">
-<div class="instrument-head"><div><span class="light"></span><h2 id="trace-title" data-en="I²C probe trace" data-vi="Kết quả dò I²C">I²C probe trace</h2></div><span class="tag" data-en="Synthetic fixture" data-vi="Dữ liệu mô phỏng">Synthetic fixture</span></div>
+<div class="instrument-head"><div><span class="light"></span><h2 id="trace-title">I²C probe trace</h2></div><span class="tag">Synthetic fixture</span></div>
 <div id="trace"></div>
-<div class="instrument-foot"><span data-en="Address probes in log order" data-vi="Các lần dò theo thứ tự log">Address probes in log order</span><span>ESP-IDF · 7-bit I²C</span></div>
+<div class="instrument-foot"><span>Address probes in log order</span><span>ESP-IDF · 7-bit I²C</span></div>
 </section>
-<nav id="steps" aria-label="Replay steps"><button type="button" data-step="0"><small>01</small><span data-en="Inspect failure" data-vi="Xem lỗi">Inspect failure</span></button><button type="button" data-step="1"><small>02</small><span data-en="Check chip ID" data-vi="Kiểm tra chip ID">Check chip ID</span></button><button type="button" data-step="2"><small>03</small><span data-en="Review fix" data-vi="Xem bản sửa">Review fix</span></button></nav>
+<nav id="steps" aria-label="Replay steps"><button type="button" data-step="0"><small>01</small><span>Inspect failure</span></button><button type="button" data-step="1"><small>02</small><span>Check chip ID</span></button><button type="button" data-step="2"><small>03</small><span>Review fix</span></button></nav>
 <section class="evidence" aria-label="Evidence">
-<article><div class="panel-head"><h2 data-en="Firmware" data-vi="Firmware">Firmware</h2><code>sensor.c</code></div><div id="source" class="lines" tabindex="0"></div></article>
-<article><div class="panel-head"><h2 data-en="Serial evidence" data-vi="Bằng chứng từ log">Serial evidence</h2><code id="log-name">boot.log</code></div><div id="logs" class="lines" tabindex="0"></div></article>
+<article><div class="panel-head"><h2>Firmware</h2><code>sensor.c</code></div><div id="source" class="lines" tabindex="0"></div></article>
+<article><div class="panel-head"><h2>Serial evidence</h2><code id="log-name">boot.log</code></div><div id="logs" class="lines" tabindex="0"></div></article>
 </section>
 <section class="finding"><div><span class="eyebrow" id="finding-label"></span><h2 id="finding-title"></h2><p id="finding-body"></p></div><button id="advance" class="action"></button></section>
 <div class="sr" id="status" role="status"></div>
-<footer><span>LabTrace AI</span><a href="https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf" data-en="BME280 datasheet" data-vi="Datasheet BME280">BME280 datasheet</a><a href="https://docs.espressif.com/projects/esp-idf/en/v5.4/esp32/api-reference/peripherals/i2c.html">ESP-IDF I²C</a></footer>
+<footer><span>LabTrace AI</span><a href="https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf">BME280 datasheet</a><a href="https://docs.espressif.com/projects/esp-idf/en/v5.4/esp32/api-reference/peripherals/i2c.html">ESP-IDF I²C</a></footer>
 </main><noscript>Enable JavaScript to replay this case.</noscript><script>/* DATA */</script><script>/* VIEWER */</script></body></html>

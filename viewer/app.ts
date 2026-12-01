@@ -4,10 +4,8 @@ function startReplay() {
   const byId = (id: string) => document.getElementById(id)!;
   const variantSelect = byId("variant") as HTMLSelectElement;
   const stepButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-step]"));
-  let vi = navigator.language.toLowerCase().startsWith("vi");
   let step = 0;
   let unlocked = 0;
-  const t = (en: string, vn: string) => vi ? vn : en;
 
   function row(text: string, number: string, style = "") {
     const line = document.createElement("div");
@@ -24,14 +22,6 @@ function startReplay() {
     const candidate = initial.state === "candidate";
     const fixed = step === 2;
     const logs = step === 0 ? incident.runs[variant] : fixed ? resolution.after : resolution.verification;
-    document.documentElement.lang = vi ? "vi" : "en";
-    document.querySelectorAll<HTMLElement>("[data-en]").forEach(el => {
-      el.textContent = vi ? el.dataset.vi! : el.dataset.en!;
-    });
-    byId("language").textContent = vi ? "English" : "Tiếng Việt";
-    variantSelect.setAttribute("aria-label", t("Input trace","Log đầu vào"));
-    byId("steps").setAttribute("aria-label", t("Replay steps","Các bước phát lại"));
-    document.querySelector(".evidence")!.setAttribute("aria-label",t("Evidence","Bằng chứng"));
     stepButtons.forEach((button, i) => {
       button.disabled = i > unlocked;
       if (i === step) button.setAttribute("aria-current", "step");
@@ -58,7 +48,7 @@ function startReplay() {
       const origin = document.createElement("button");
       origin.type = "button";
       origin.textContent = (fixed ? "fixed.log" : "boot.log") + " · L" + (p.line + 1);
-      origin.setAttribute("aria-label", t("Show source line in ", "Xem dòng nguồn trong ") + origin.textContent);
+      origin.setAttribute("aria-label", "Show source line in " + origin.textContent);
       origin.addEventListener("click", () => {
         if (step === 1) { step = 0; render(); }
         const line = byId("logs").children[p.line] as HTMLElement;
@@ -73,31 +63,26 @@ function startReplay() {
     }));
     let title: string, description: string;
     if (fixed) {
-      title = t("Updated address returns sensor samples", "Địa chỉ mới trả về dữ liệu cảm biến");
-      description = t("In this simulated rerun, only the configured address changes. The device now acknowledges the probe, returns chip ID 0x60 and produces two readings.",
-        "Trong lần chạy mô phỏng này, chỉ địa chỉ cấu hình thay đổi. Thiết bị phản hồi, trả về chip ID 0x60 và hai mẫu đo.");
+      title = "Updated address returns sensor samples";
+      description = "In this simulated rerun, only the configured address changes. The device now acknowledges the probe, returns chip ID 0x60 and produces two readings.";
     } else if (step === 1) {
-      title = t("Chip ID matches the BME280", "Chip ID khớp với BME280");
-      description = t("The simulated read of register 0xD0 at 0x77 returned 0x60, consistent with the Bosch datasheet. Change the configured address and inspect the rerun.",
-        "Lần đọc mô phỏng thanh ghi 0xD0 tại 0x77 trả về 0x60, phù hợp với datasheet Bosch. Bước tiếp theo là đổi địa chỉ và xem log chạy lại.");
+      title = "Chip ID matches the BME280";
+      description = "The simulated read of register 0xD0 at 0x77 returned 0x60, consistent with the Bosch datasheet. Change the configured address and inspect the rerun.";
     } else if (candidate) {
-      title = t("A device responds at a different address", "Có thiết bị phản hồi ở địa chỉ khác");
-      description = t("Line 1 configures 0x76. The probe finds no device there, but 0x77 acknowledges. Read chip ID register 0xD0 at 0x77 to check what responded.",
-        "Dòng 1 cấu hình 0x76. Lần dò không thấy thiết bị ở đó nhưng 0x77 có phản hồi. Hãy xem giá trị thanh ghi nhận dạng 0xD0 tại 0x77.");
+      title = "A device responds at a different address";
+      description = "Line 1 configures 0x76. The probe finds no device there, but 0x77 acknowledges. Read chip ID register 0xD0 at 0x77 to check what responded.";
     } else if (initial.state === "timeout") {
-      title = t("The probe timed out", "Lần dò đã hết thời gian chờ");
-      description = t("A timeout leaves device presence unresolved. Check SDA/SCL levels and pull-ups, then repeat the probe before changing the address.",
-        "Timeout chưa cho biết thiết bị có ở địa chỉ này hay không. Kiểm tra mức tín hiệu và điện trở kéo lên SDA/SCL, sau đó dò lại.");
+      title = "The probe timed out";
+      description = "A timeout leaves device presence unresolved. Check SDA/SCL levels and pull-ups, then repeat the probe before changing the address.";
     } else {
-      title = t("More probe evidence is needed", "Cần thêm kết quả dò");
-      description = t("0x76 returned no ACK. The trace contains no probe at 0x77. Probe that address and record the result before identifying the sensor.",
-        "0x76 không trả ACK. Log thiếu kết quả dò 0x77. Hãy dò địa chỉ đó và ghi lại kết quả trước khi nhận dạng cảm biến.");
+      title = "More probe evidence is needed";
+      description = "0x76 returned no ACK. The trace contains no probe at 0x77. Probe that address and record the result before identifying the sensor.";
     }
-    byId("finding-label").textContent = [t("HYPOTHESIS","GIẢ THUYẾT"),t("IDENTIFICATION","NHẬN DẠNG"),t("SIMULATED RERUN","CHẠY LẠI MÔ PHỎNG")][step];
+    byId("finding-label").textContent = ["HYPOTHESIS","IDENTIFICATION","SIMULATED RERUN"][step];
     byId("finding-title").textContent = title;
     byId("finding-body").textContent = description;
-    byId("advance").textContent = !candidate ? t("Open complete trace","Mở log đầy đủ")
-      : [t("Check chip ID","Kiểm tra chip ID"), t("Review fix","Xem bản sửa"), t("Restart replay","Xem lại từ đầu")][step];
+    byId("advance").textContent = !candidate ? "Open complete trace"
+      : ["Check chip ID", "Review fix", "Restart replay"][step];
     if (announce) byId("status").textContent = title;
   }
   function reset() { step = 0; unlocked = 0; render(); }
@@ -109,7 +94,6 @@ function startReplay() {
     unlocked = Math.max(unlocked, step);
     render();
   });
-  byId("language").addEventListener("click", () => { vi = !vi; render(); });
   variantSelect.addEventListener("change", reset);
   render(false);
 }
